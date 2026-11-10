@@ -1,0 +1,41 @@
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chronos"
+version = "0.1.0"
+description = "An async runtime for durable long-running processes"
+requires-python = ">=3.14"
+dependencies = [
+    "SQLAlchemy>=2.0,<3.0",
+    "asyncpg>=0.29",
+    "alembic>=1.13",
+    "pydantic>=2.0,<3.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.23", "ruff>=0.6", "pyrefly>=1.4.1"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.uv]
+package = true
